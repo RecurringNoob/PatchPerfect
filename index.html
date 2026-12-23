@@ -4,66 +4,85 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef1f6;--card:#fff;--ink:#1a2233;--soft:#5d6880;--line:#d5dbe6;--acc:#4338ca;--add:#dcf5e4;--del:#fde2e4;--plus:#14763a;--minus:#b4232f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1320;--card:#181e2e;--ink:#e6e9f2;--soft:#98a2ba;--line:#2c354b;--acc:#a5a0ff;--add:#15392a;--del:#46212b;--plus:#6fd99a;--minus:#ff9aa4;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#0f1320;--card:#181e2e;--ink:#e6e9f2;--soft:#98a2ba;--line:#2c354b;--acc:#a5a0ff;--add:#15392a;--del:#46212b;--plus:#6fd99a;--minus:#ff9aa4;color-scheme:dark}
+:root{--bg:#f3f5f8;--card:#fff;--ink:#16202b;--soft:#5a6777;--line:#dbe1e9;--acc:#2457d6;--on:#fff;--add:#e6f6ec;--add2:#cdeed9;--del:#fdecee;--del2:#f9d5d9;--plus:#12703a;--minus:#b3232f;--mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121821;--card:#1a222d;--ink:#e4e9f0;--soft:#97a3b4;--line:#2c3746;--acc:#8fb0ff;--on:#101828;--add:#143326;--add2:#1d4a35;--del:#3d2026;--del2:#572a32;--plus:#74d79b;--minus:#ff9da4;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121821;--card:#1a222d;--ink:#e4e9f0;--soft:#97a3b4;--line:#2c3746;--acc:#8fb0ff;--on:#101828;--add:#143326;--add2:#1d4a35;--del:#3d2026;--del2:#572a32;--plus:#74d79b;--minus:#ff9da4;color-scheme:dark}
 html,body{height:100%}*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif}
-header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line)}
-h1{font-size:17px;margin:0 auto 0 0}
-button,.btn,select{font:inherit;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}
-button.main{background:var(--acc);border-color:var(--acc);color:var(--card);font-weight:600}
-button:disabled{opacity:.45;cursor:default}:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
-#msg{width:100%;color:var(--soft)}#msg:empty{display:none}
-#start{margin:auto;width:min(640px,92%);padding:28px;text-align:center;border:2px dashed var(--line);border-radius:12px}
-#start h2{margin:0 0 4px}#start p{color:var(--soft)}
-#src{width:100%;height:150px;margin:10px 0;padding:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px}
+body{margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:14px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+h1{font-size:18px;margin:0 auto 0 0}h2{font-size:20px;line-height:1.3;margin:0}
+button,.btn{font:inherit;padding:6px 14px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}
+button:hover:enabled,.btn:hover{border-color:var(--acc)}
+button.main{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}
+button:disabled{opacity:.4;cursor:default}:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+#msg{width:100%;color:var(--acc)}#msg:empty{display:none}
+#start{margin:auto;width:min(680px,92%);padding:24px 0;overflow-y:auto}
+#start h2{font-size:28px}#start p{color:var(--soft);margin:6px 0 18px}
+.drop{padding:16px;background:var(--card);border:2px dashed var(--line);border-radius:12px}
+#src{display:block;width:100%;height:190px;margin-bottom:12px;padding:10px;font:13px/20px var(--mono);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px}
 #work{flex:1;min-height:0;display:flex}
-nav{width:260px;overflow-y:auto;border-right:1px solid var(--line);padding:8px}
-nav button{display:block;width:100%;text-align:left;border-color:transparent;background:none;margin-bottom:2px;overflow-wrap:anywhere}
+nav{width:264px;overflow-y:auto;border-right:1px solid var(--line);padding:12px}
+nav button{display:block;width:100%;text-align:left;border-color:transparent;background:none;margin-bottom:4px;padding:8px 12px;overflow-wrap:anywhere}
 nav button[aria-current=true]{background:var(--card);border-color:var(--line);box-shadow:inset 3px 0 var(--acc)}
-.p{color:var(--plus)}.m{color:var(--minus);margin-left:6px}
-main{flex:1;min-width:0;overflow-y:auto;padding:16px}
-.pager{display:flex;gap:8px;align-items:center;margin-bottom:12px}.pager h2{font-size:18px;margin:0 auto 0 0;overflow-wrap:anywhere}
-h3{font:600 13px "IBM Plex Mono",monospace;margin:20px 0 8px;overflow-wrap:anywhere}
-details{margin-bottom:8px}summary{cursor:pointer;color:var(--soft)}
-.meta,.hunk{background:var(--card);border:1px solid var(--line);border-radius:8px}
-.meta{width:100%;margin-top:6px;padding:8px 10px;color:var(--ink);font:13px/20px "IBM Plex Mono",monospace}
-.hunk{margin-bottom:12px;overflow:hidden}
-.head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 10px;border-bottom:1px solid var(--line)}
-code{color:var(--soft);font-family:"IBM Plex Mono",monospace;overflow-wrap:anywhere}
-.scroll{overflow-x:auto}.ed{position:relative;min-width:100%;width:max-content}
-.ed pre,.ed textarea{margin:0;padding:6px 10px;border:0;font:13px/20px "IBM Plex Mono",monospace;white-space:pre;tab-size:4;font-variant-ligatures:none}
-.ed pre{padding-right:40px}.ed pre div{height:20px}
-.ed textarea{position:absolute;inset:0;width:100%;height:100%;background:none;color:transparent;caret-color:var(--ink);resize:none;overflow:hidden}
-.a{background:var(--add)}.d{background:var(--del)}.bad{text-decoration:underline wavy var(--minus)}
+.p{color:var(--plus)}.m{color:var(--minus);margin-left:8px}
+main{flex:1;min-width:0;overflow-y:auto;padding:20px clamp(12px,3vw,36px) 48px}
+main>*{max-width:1040px;margin-inline:auto}
+.pager{display:flex;gap:8px;align-items:center;margin-bottom:16px}.pager h2{margin-right:auto;overflow-wrap:anywhere}
+h3{font:600 13px/1.5 var(--mono);margin-block:28px 8px;overflow-wrap:anywhere}
+.form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.form label{display:grid;gap:4px;align-content:start;color:var(--soft);font-size:13px}
+.form label:first-of-type,.form label:has(textarea),.form h2,.form details,.form>button{grid-column:1/-1}
+.form>button{justify-self:start}
+.form input,.form textarea{width:100%;font:14px/1.5 "IBM Plex Sans",system-ui,sans-serif;padding:7px 10px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;resize:vertical}
+summary{cursor:pointer;color:var(--soft);font-size:13px}
+.meta{margin:8px 0 0;font:12px/18px var(--mono);overflow-x:auto}
+.hunk{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:14px}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 8px 6px 12px;border-bottom:1px solid var(--line)}.head button{padding:2px 10px;font-size:13px}
+code{margin-right:auto;color:var(--soft);font:12px var(--mono);overflow-wrap:anywhere}
+.scroll{overflow-x:auto;padding:4px 0}
+.row{display:flex;gap:8px;align-items:center;min-height:28px;padding-right:8px;font:13px/20px var(--mono)}
+.row i{flex:none;width:36px;text-align:right;font-style:normal;font-size:11px;color:var(--soft);user-select:none}.row i+i{margin-left:-4px}
+.row b{width:1ch}.row span,.row input{flex:1;min-width:14ch;white-space:pre;tab-size:4}
+.row input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.row button{font:12px/18px "IBM Plex Sans",sans-serif;padding:1px 8px;opacity:0}
+.row:hover button,.row:focus-within button{opacity:1}
+@media(hover:none){.row button{opacity:1}}
+.row small{color:var(--soft)}
+.a{background:var(--add)}.a i{background:var(--add2)}.d{background:var(--del)}.d i{background:var(--del2)}.a b{color:var(--plus)}.d b{color:var(--minus)}
+.row i{align-self:stretch;display:grid;align-items:center}
+[aria-invalid=true]{border-color:var(--minus)!important}
 .gone .scroll{display:none}.gone code{text-decoration:line-through}
-@media(max-width:700px){#work{flex-direction:column}nav{width:auto;max-height:28%;border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:700px){#work{flex-direction:column}nav{width:auto;max-height:26%;border-right:0;border-bottom:1px solid var(--line)}.form{grid-template-columns:1fr}.row i{width:28px}header{padding:10px 12px}}
 </style>
 <header>
 <h1>Patch editor</h1>
 <label class="btn" tabindex="0">Open file <input id="file" type="file" hidden></label>
+<button id="convert" hidden>Convert to .patch</button>
 <button id="copy" disabled>Copy patch</button>
 <button id="save" class="main" disabled>Save patch</button>
 <span id="msg" role="status"></span>
 </header>
 <section id="start">
-<h2>Drop a patch file here</h2>
-<p>Edit commits and hunks, and line counts update for you.</p>
-<textarea id="src" placeholder="Or paste a diff here" spellcheck="false"></textarea>
+<h2>Edit a patch without breaking it</h2>
+<p>Change commit details, file paths and lines. Line counts and Git syntax are written for you.</p>
+<div class="drop">
+<textarea id="src" aria-label="Patch text" placeholder="Drop a .patch or .diff file anywhere, or paste its text here" spellcheck="false"></textarea>
 <button id="load" class="main">Load pasted text</button>
+<button id="example">Try an example</button>
+</div>
 </section>
 <div id="work" hidden><nav id="list" aria-label="Commits"></nav><main id="out"></main></div>
 <script>
 const $=id=>document.getElementById(id);
-let parts=[],eol='\n',endNl=true,name='edited.patch';
+let parts=[],eol='\n',name='edited.patch';
 const count=b=>b.reduce((n,l)=>{const c=l[0]||' ';if(c===' '||c==='-')n[0]++;if(c===' '||c==='+')n[1]++;return n},[0,0]);
 function parse(t){
-  eol=t.includes('\r\n')?'\r\n':'\n';endNl=t.endsWith('\n');
-  const L=t.split(/\r?\n/);if(endNl)L.pop();
+  let L=t.split('\n');if(t.endsWith('\n'))L.pop();
+  eol=L.length&&L.every(l=>l.endsWith('\r'))?'\r\n':'\n';
+  if(eol==='\r\n')L=L.map(l=>l.slice(0,-1));
   parts=[];let h=null,file=null,text=null;
   for(let i=0;i<L.length;i++){
-    const l=L[i],m=l.match(/^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@(.*)$/);
+    const l=L[i],m=l.match(/^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@(.*\r?)$/);
     const git=l.startsWith('diff --git '),pair=l.startsWith('--- ')&&(L[i+1]||'').startsWith('+++ ')&&(!h||(L[i+2]||'').startsWith('@@'));
     const mbox=/^From [0-9a-f]{40,64} /.test(l);
     if(mbox){h=null;file=null;text={file,lines:[l],commit:true};parts.push(text);continue}
@@ -76,24 +95,188 @@ function parse(t){
     if(git||(pair&&!(text&&text.git))){
       file={name:git?l.slice(11):l.slice(4).split('\t')[0]};text={file,lines:[],git};parts.push(text);
     }
-    if(!text){text={file,lines:[]};parts.push(text)}
+    if(!text){text={file:null,lines:[]};parts.push(text)}
     if(l.startsWith('+++ ')&&file)file.name=l.slice(4).split('\t')[0].replace(/^b\//,'')==='/dev/null'?file.name:l.slice(4).split('\t')[0].replace(/^b\//,'');
     text.lines.push(l);
+  }
+  for(const p of parts)if(p.body){
+    const cr=p.body.filter(l=>l.endsWith('\r'));
+    p.cr=new Set(cr.map(l=>l.slice(0,-1)));p.oldCr=cr.some(l=>l[0]!=='+');
+    p.body=p.body.map(l=>l.replace(/\r$/,'')||' ');p.orig=[...p.body];p.known=new Set(p.orig);
   }
 }
 function build(){
   const out=[],shift=new Map();
   // skip files whose hunks were all removed
-  const hs=parts.filter(p=>p.body),dead=new Set(hs.map(p=>p.file).filter(f=>f&&hs.every(p=>p.file!==f||p.gone)));
+  const hs=parts.filter(p=>p.body),dead=new Set(hs.map(p=>p.file).filter(f=>f&&hs.every(p=>p.file!==f||off(p))));
   for(const p of parts){
     if(dead.has(p.file))continue;
     if(p.lines){out.push(...p.lines);continue}
-    const s=shift.get(p.file)||0,n=p.gone?[0,0]:count(p.body);
-    shift.set(p.file,s+(p.gone?0:n[1]-n[0])-(p.od-p.ob));
-    if(p.gone)continue;
-    out.push(`@@ -${p.a},${n[0]} +${p.c+s},${n[1]} @@${p.tail}`,...p.body.map(l=>l===''?' ':l));
+    const s=shift.get(p.file)||0,n=off(p)?[0,0]:count(p.body);
+    shift.set(p.file,s+(off(p)?0:n[1]-n[0])-(p.od-p.ob));
+    if(off(p))continue;
+    out.push(`@@ -${p.a},${n[0]} +${p.c+s},${n[1]} @@${p.tail}`,...p.body.map(l=>(l||' ')+((p.known.has(l)?p.cr.has(l):p.oldCr)?'\r':'')));
   }
-  return out.length?out.join(eol)+(endNl?eol:''):'';
+  // Git rejects a patch whose last line has no newline
+  return out.length?out.join(eol)+eol:'';
+}
+// A hunk is left out when removed, or when no change remains in it
+const off=h=>h.gone||!h.body.some(l=>l[0]==='+'||l[0]==='-');
+// Which later commit in a series relies on new-side line i of this hunk
+function usedBy(h,i){
+  const hs=[];let k=0;for(const p of parts){if(p.commit)k++;else if(p.body)hs.push({p,k})}
+  let pos=h.c+i;
+  for(let j=hs.find(x=>x.p===h).k+1;j<=k;j++){
+    const later=hs.filter(x=>x.k===j&&x.p.file?.name===h.file?.name).map(x=>x.p);
+    if(later.some(q=>pos>=q.a&&pos<q.a+q.ob))return j;
+    pos+=later.filter(q=>q.a+q.ob<=pos).reduce((n,q)=>n+q.od-q.ob,0);
+  }
+}
+// Hunks are edited as rows, so context and removed text can never be retyped
+function rows(h){
+  if(!h.rows){
+    let n=0;h.rows=h.orig.map(l=>{const t=l[0]||' ',r={t,o:t,s:l.slice(1)};if(t===' '||t==='+'){r.lock=usedBy(h,n);n++}return r});
+    h.before=h.c>1&&usedBy(h,-1);h.after=usedBy(h,n);
+    const x=h.orig.filter(l=>l[0]!=='\\');let e=0;while(e<x.length&&!'+-'.includes(x[x.length-1-e][0]||' '))e++;
+    h.tail0=e;h.deleted=parts.some(p=>p.file===h.file&&p.lines?.includes('+++ /dev/null'));
+  }
+  return h.rows;
+}
+// Git needs an unchanged line after the last change unless the hunk ends the file
+const contextAfter=(h,i)=>!h.tail0||h.rows.slice(i).some(r=>r.t===' ');
+function between(h,i,j){
+  const R=rows(h),a=R.slice(0,i).reverse().find(r=>r.t===' '||r.t==='+'),b=R.slice(j).find(r=>r.t===' '||r.t==='+');
+  return !!((a?a.lock:h.before)&&(b?b.lock:h.after));
+}
+const canInsert=(h,i)=>{const R=rows(h);return !h.deleted&&contextAfter(h,i)&&!between(h,i,i)&&!R.some((r,k)=>k<i&&r.t==='\\'&&R[k-1].t!=='-')};
+function can(h,i,a){
+  const R=rows(h),r=R[i];
+  if(a==='remove'||a==='edit')return r.t===' '&&!r.lock&&contextAfter(h,i+1)&&(a==='remove'||!h.deleted);
+  if(a==='keep')return r.t==='-'&&!between(h,i,i+1)&&!(R[i+1]?.t==='\\'&&R.slice(i+2).some(x=>x.t==='+'));
+  if(a==='drop')return r.t==='+'&&!r.lock;
+}
+function act(h,i,a,texts){
+  const R=rows(h),before=R.map(r=>({...r}));
+  if(a==='insert'){if(!canInsert(h,i))return false;R.splice(i,0,...texts.map(s=>({t:'+',o:'+',s})))}
+  else if(!can(h,i,a))return false;
+  else if(a==='keep')R[i].t=' ';
+  else if(a==='drop')R.splice(i,1);
+  else{R[i].t='-';if(a==='edit')R.splice(i+1,0,{t:'+',o:'+',s:R[i].s})}
+  h.body=R.map(r=>r.t+r.s);
+  if(emptyCommit(h)){h.rows=before;h.body=before.map(r=>r.t+r.s);return false}
+  return true;
+}
+// git am stops on a commit with no changes
+function emptyCommit(h){
+  let c=[],found=[];for(const p of parts){if(p.commit){if(c.includes(h))break;c=[]}else if(p.body)c.push(p)}
+  return parts.some(p=>p.commit)&&c.every(off);
+}
+const canRemove=h=>{
+  if(rows(h).some(r=>r.lock))return false;
+  h.gone=true;const empty=emptyCommit(h);h.gone=false;return !empty;
+};
+
+// Commit headers are edited as fields; the app writes the syntax
+const decode=v=>v.replace(/\?=\s+=\?/g,'?==?').replace(/=\?utf-8\?q\?(.*?)\?=/gi,(_,x)=>{try{return decodeURIComponent(x.replace(/_/g,' ').replace(/%/g,'%25').replace(/=([0-9A-F]{2})/gi,'%$1'))}catch{return _}});
+function block(p,key){
+  const L=p.lines,end=L.findIndex((l,i)=>i>0&&!l.trim()),i=L.findIndex((l,i)=>i>0&&(end<0||i<end)&&l.startsWith(key+':'));
+  if(i<0)return null;
+  let n=1;while(/^[ \t]/.test(L[i+n]||''))n++;
+  return {i,n,value:L.slice(i,i+n).join('').slice(key.length+1).trim()};
+}
+function body(p){
+  const L=p.lines;let a=L.findIndex((l,i)=>i>0&&!l.trim());a=a<0?L.length:a+1;
+  let b=L.findIndex((l,i)=>i>=a&&l.replace(/\r$/,'')==='---');return [a,b<0?L.length:b];
+}
+function fields(p){
+  const from=decode(block(p,'From')?.value||''),m=from.match(/^(.*?)\s*<(.*)>$/),subject=decode(block(p,'Subject')?.value||''),tag=subject.match(/^(\[[^\]]*\]\s*)?(.*)$/);
+  return {name:m?m[1].replace(/^"(.*)"$/,'$1'):from,email:m?m[2]:'',tag:tag[1]||'',title:tag[2],date:block(p,'Date')?.value||'',message:p.lines.slice(...body(p)).join('\n').replace(/\n+$/,'')};
+}
+// Returns false, changing nothing, for a value that would break the header
+function setField(p,key,v){
+  const f=fields(p),put=(k,line)=>{const b=block(p,k);if(!b)return false;p.lines.splice(b.i,b.n,line);return true};
+  if(key==='message'){
+    const [a,b]=body(p),safe=v.replace(/\n+$/,'').split('\n').map(l=>/^(---( |$)|diff --git |Index: |From [0-9a-f]{40})/.test(l)?' '+l:l);
+    p.lines.splice(a,b-a,...(v.trim()?safe:[]));return true;
+  }
+  v=v.trim();
+  if(key==='title')return !!v&&put('Subject','Subject: '+f.tag+v.replace(/\s+/g,' '));
+  if(key==='date')return /^\w{3}, \d{1,2} \w{3} \d{4} \d\d:\d\d:\d\d [+-]\d{4}$/.test(v)&&put('Date','Date: '+v);
+  const name=key==='name'?v.replace(/[<>"]/g,'').trim():f.name,email=key==='email'?v:f.email;
+  return !!name&&/^[^\s<>@]+@[^\s<>@]+$/.test(email)&&put('From',`From: ${/[,;:()]/.test(name)?`"${name}"`:name} <${email}>`);
+}
+// The date picker keeps the commit's original time zone
+const months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+function toInput(d){const m=d.match(/(\d+) (\w{3}) (\d{4}) (\d\d:\d\d:\d\d)/);return m?`${m[3]}-${String(months.indexOf(m[2])+1).padStart(2,'0')}-${m[1].padStart(2,'0')}T${m[4]}`:''}
+function fromInput(v,old){
+  const [day,time]=v.split('T'),[y,mo,d]=day.split('-').map(Number),week='Sun Mon Tue Wed Thu Fri Sat'.split(' ')[new Date(Date.UTC(y,mo-1,d)).getUTCDay()];
+  return `${week}, ${d} ${months[mo-1]} ${y} ${time.length<8?time+':00':time} ${old.split(' ').pop()}`;
+}
+// File paths appear in several header lines, so they are only ever rewritten together
+const unquote=x=>{
+  if(x[0]!=='"')return x;
+  const bytes=x.slice(1,-1).replace(/\\([0-7]{3}|.)|([^\\]+)/g,(_,e,plain)=>plain?unescape(encodeURIComponent(plain)):e.length>1?String.fromCharCode(parseInt(e,8)):({t:'\t',n:'\n'})[e]||e);
+  return decodeURIComponent(escape(bytes));
+};
+const side=(l,prefix)=>{const v=unquote(l.slice(4).split('\t')[0]);return v==='/dev/null'?null:v.startsWith(prefix)?v.slice(2):v};
+function paths(p){
+  const find=re=>p.lines.map(l=>l.replace(/\r$/,'')).find(l=>re.test(l)),after=l=>l&&unquote(l.replace(/^(rename|copy) (from|to) /,''));
+  const from=after(find(/^(rename|copy) from /)),to=after(find(/^(rename|copy) to /));
+  if(from)return {old:from,new:to,moved:true};
+  const a=find(/^--- /),b=find(/^\+\+\+ /);
+  if(a&&b)return {old:side(a,'a/'),new:side(b,'b/')};
+  const g=find(/^diff --git a\/(.*) b\/\1$/),n=g&&g.match(/^diff --git a\/(.*) b\/\1$/)[1];
+  return {old:n||null,new:n||null};
+}
+const headers=()=>parts.filter(p=>p.lines&&!p.commit&&(paths(p).old||paths(p).new));
+// Returns why a path can't be used, or '' after renaming it everywhere in the patch
+function renameFile(from,to){
+  if(to===from)return '';
+  if(!to||to!==to.trim()||/[\x00-\x1f"\\]/.test(to)||to.split('/').some(x=>['','.','..','.git'].includes(x.toLowerCase())))return 'Enter a relative path such as src/app.js.';
+  const others=headers().flatMap(p=>[paths(p).old,paths(p).new]).filter(x=>x&&x!==from);
+  if(others.some(x=>x===to||x.startsWith(to+'/')||to.startsWith(x+'/')))return 'That path clashes with another file in this patch.';
+  for(const p of headers()){
+    const was=paths(p);if(was.old!==from&&was.new!==from)continue;
+    const now={old:was.old===from?to:was.old,new:was.new===from?to:was.new};
+    p.lines=p.lines.map(line=>{
+      const cr=line.endsWith('\r')?'\r':'',l=line.replace(/\r$/,'');let m;
+      if(l.startsWith('diff --git '))return `diff --git a/${now.old||now.new} b/${now.new||now.old}`+cr;
+      if(m=l.match(/^((rename|copy) (from|to) )/))return m[1]+(m[3]==='from'?now.old:now.new)+cr;
+      if(m=l.match(/^(---|\+\+\+) /)){
+        const old=m[1]==='---',prefix=old?'a/':'b/',v=side(l,prefix);
+        if(v!==from)return line;
+        const stamp=l.includes('\t')?l.slice(l.indexOf('\t')):'',bare=!unquote(l.slice(4).split('\t')[0]).startsWith(prefix);
+        return m[1]+' '+(bare?'':prefix)+to+(stamp||(to.includes(' ')?'\t':''))+cr;
+      }
+      return line;
+    });
+    if(p.file)p.file.name=now.new||now.old;
+  }
+  return '';
+}
+// A plain diff needs mail headers, and a/ b/ path prefixes, before git am will take it
+function withPrefixes(text){
+  const L=text.split('\n');
+  for(let i=0;i<L.length-2;i++){
+    if(!(L[i].startsWith('--- ')&&L[i+1].startsWith('+++ ')&&L[i+2].startsWith('@@')))continue;
+    const cut=l=>{const v=l.slice(4).replace(/\r$/,''),n=v.indexOf('\t');return n<0?[v,'']:[v.slice(0,n),v.slice(n)]};
+    const [a,x]=cut(L[i]),[b,y]=cut(L[i+1]),cr=L[i].endsWith('\r')?'\r':'';
+    const rest=p=>p.slice(p.indexOf('/')+1);
+    // old/f and new/f, or a/f and b/f, already work
+    if([a,b].every(p=>p==='/dev/null'||/^[^/]+\//.test(p))&&(a==='/dev/null'||b==='/dev/null'?/^[ab]\//.test(a==='/dev/null'?b:a):rest(a)===rest(b)&&a!==b))continue;
+    const file=a==='/dev/null'?b:b==='/dev/null'?a:a.length<b.length?a:b;
+    L[i]='--- '+(a==='/dev/null'?a:'a/'+file)+x+cr;L[i+1]='+++ '+(b==='/dev/null'?b:'b/'+file)+y+cr;
+  }
+  return L.join('\n');
+}
+// Returns the .patch text, or null if a detail is missing or invalid
+function toPatch(diff,info,now=new Date()){
+  const two=n=>String(n).padStart(2,'0'),off=-now.getTimezoneOffset(),zone=(off<0?'-':'+')+two(Math.floor(Math.abs(off)/60))+two(Math.abs(off)%60);
+  const local=`${now.getFullYear()}-${two(now.getMonth()+1)}-${two(now.getDate())}T${two(now.getHours())}:${two(now.getMinutes())}:${two(now.getSeconds())}`;
+  const p={commit:true,lines:['From '+'0'.repeat(40)+' Mon Sep 17 00:00:00 2001','From: x <x@x>','Date: '+fromInput(local,zone),'Subject: [PATCH] x','MIME-Version: 1.0','Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: 8bit','','---','']};
+  if(!['name','email','title'].every(k=>setField(p,k,info[k]||'')))return null;
+  setField(p,'message',info.message||'');
+  return p.lines.join('\n')+'\n'+withPrefixes(diff);
 }
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 let groups=[],cur=0;
@@ -103,45 +286,102 @@ function stats(g){
 }
 const refresh=()=>groups.forEach((g,i)=>$('list').children[i].lastChild.replaceChildren(...stats(g)));
 function hunkView(h){
-  const box=el('div','hunk'),head=el('div','head'),label=el('code'),btn=el('button'),sc=el('div','scroll'),ed=el('div','ed'),pre=el('pre'),ta=el('textarea');
-  ta.value=h.body.join('\n');ta.spellcheck=false;ta.wrap='off';ta.setAttribute('aria-label','Hunk lines');
-  const paint=()=>{
-    h.body=ta.value.split('\n');const n=count(h.body);
-    label.textContent=`@@ -${h.a},${n[0]} +${h.c},${n[1]} @@${h.tail}`;
-    pre.replaceChildren(...h.body.map(l=>el('div',l[0]==='+'?'a':l[0]==='-'?'d':l&&!' \\'.includes(l[0])?'bad':'',l||' ')));
+  const box=el('div','hunk'),head=el('div','head'),label=el('code'),btn=el('button'),sc=el('div','scroll');
+  const paint=focus=>{
+    const n=count(h.body);label.textContent=`@@ -${h.a},${n[0]} +${h.c},${n[1]} @@${h.tail}`;
+    box.classList.toggle('gone',!!h.gone);btn.textContent=h.gone?'Restore hunk':'Remove hunk';
+    btn.disabled=!h.gone&&!canRemove(h);btn.title=btn.disabled?'A later commit needs this hunk, or it is the commit’s only change':'';
+    const R=rows(h),list=[];let before=h.a,after=h.c;
+    R.forEach((r,i)=>{
+      const line=el('div','row '+(r.t==='+'?'a':r.t==='-'?'d':''));
+      const add=(text,a,at=i,texts)=>{const b=el('button','',text);b.onclick=()=>run(at,a,texts);line.append(b)};
+      line.append(el('i','',r.t===' '||r.t==='-'?before++:''),el('i','',r.t===' '||r.t==='+'?after++:''),el('b','',r.t==='\\'?'':r.t));
+      if(r.t==='+'){
+        const inp=el('input');inp.value=r.s;inp.readOnly=!!r.lock;inp.spellcheck=false;inp.setAttribute('aria-label','Added line');
+        inp.oninput=()=>{r.s=inp.value;h.body[i]='+'+r.s};
+        inp.onkeydown=e=>{
+          if(e.key==='Enter'){e.preventDefault();run(i+1,'insert',[''])}
+          if(e.key==='Backspace'&&!inp.value){e.preventDefault();run(i,'drop')}
+        };
+        inp.onpaste=e=>{
+          const t=e.clipboardData.getData('text').replace(/\r/g,'').replace(/\n$/,'').split('\n');
+          if(t.length<2||r.lock)return;
+          e.preventDefault();const tail=r.s.slice(inp.selectionEnd);
+          r.s=r.s.slice(0,inp.selectionStart)+t.shift();h.body[i]='+'+r.s;t[t.length-1]+=tail;run(i+1,'insert',t);
+        };
+        line.append(inp);
+      }else line.append(el('span','',r.t==='\\'?'\\'+r.s:r.s));
+      if(r.lock)line.append(el('small','',`used by commit ${r.lock}`));
+      if(can(h,i,'edit'))add('Edit','edit');
+      if(can(h,i,'remove'))add('Delete','remove');
+      if(can(h,i,'keep'))add('Keep','keep');
+      if(can(h,i,'drop'))add('×','drop');
+      if(canInsert(h,i+1))add('+ line','insert',i+1,['']);
+      list.push(line);
+    });
+    sc.replaceChildren(...list);
+    if(focus!=null)list[focus]?.querySelector('input')?.focus();
     if(groups.length)refresh();
-    $('msg').textContent=pre.querySelector('.bad')?'Underlined lines need to start with a space, + or -.':'';
   };
-  const state=()=>{box.classList.toggle('gone',!!h.gone);btn.textContent=h.gone?'Restore hunk':'Remove hunk';if(groups.length)refresh()};
-  btn.onclick=()=>{h.gone=!h.gone;state()};
-  ta.oninput=paint;
-  head.append(label,btn);ed.append(pre,ta);sc.append(ed);box.append(head,sc);paint();state();return box;
+  const run=(i,a,texts)=>{
+    const ok=act(h,i,a,texts);
+    $('msg').textContent=ok?'':'That change isn’t possible here: Git couldn’t apply the result.';
+    paint(ok?(a==='edit'?i+1:a==='drop'?i-1:i):null);
+  };
+  btn.onclick=()=>{h.gone=!h.gone;paint()};
+  head.append(label,btn);box.append(head,sc);paint();return box;
 }
 function headView(p){
-  const t=el('textarea','meta');
-  t.value=p.lines.join('\n');t.rows=Math.min(p.lines.length+1,14);t.wrap='off';t.spellcheck=false;
-  t.setAttribute('aria-label','Header lines, including From');
-  t.oninput=()=>p.lines=t.value.split('\n');
-  return t;
+  const box=el('div','form');
+  if(!p.commit){
+    const x=paths(p),list=x.moved?[['Old path',x.old],['New path',x.new]]:[['File path',x.new||x.old]];
+    for(const [label,value] of list){
+      if(!value)continue;
+      const l=el('label','',label),i=el('input');i.value=value;i.spellcheck=false;
+      i.onchange=()=>{
+        const error=renameFile(value,i.value);
+        if(error){i.value=value;$('msg').textContent=error;return}
+        show(cur);$('msg').textContent=`Path updated everywhere in the patch. ${x.old?'The new path must hold the same content in your project.':''}`;
+      };
+      l.append(i);box.append(l);
+    }
+    const d=el('details');d.append(el('summary','','Header lines Git will read'),el('pre','meta',p.lines.join('\n')));box.append(d);return box;
+  }
+  const f=fields(p),date=toInput(f.date);
+  for(const [key,label,tag,type] of [['title','Title','input'],['name','Author name','input'],['email','Author email','input','email'],['date','Date','input','datetime-local'],['message','Message','textarea']]){
+    if(key==='date'&&!date)continue;
+    const l=el('label','',label),i=el(tag);
+    if(type)i.type=type;if(type==='datetime-local')i.step=1;if(tag==='textarea')i.rows=3;
+    const show=()=>i.value=key==='date'?date&&toInput(fields(p).date):fields(p)[key];
+    show();
+    const save=()=>{
+      const ok=setField(p,key,key==='date'?(i.value?fromInput(i.value,fields(p).date):''):i.value);
+      i.setAttribute('aria-invalid',!ok);return ok;
+    };
+    i.oninput=save;
+    // An unusable value goes back to the last good one
+    i.onchange=()=>{if(!save()){show();i.setAttribute('aria-invalid',false);$('msg').textContent=`${label} was left unchanged: that value isn’t valid.`}};
+    l.append(i);box.append(l);
+  }
+  return box;
 }
 function show(i){
   cur=Math.max(0,Math.min(i,groups.length-1));
   const g=groups[cur],out=$('out'),pager=el('div','pager'),prev=el('button','','Previous'),next=el('button','','Next');
-  prev.disabled=!cur;next.disabled=cur===groups.length-1;prev.onclick=()=>show(cur-1);next.onclick=()=>show(cur+1);
+  prev.disabled=!cur;next.disabled=cur===groups.length-1;prev.onclick=()=>show(cur-1);next.onclick=()=>show(cur+1);prev.hidden=next.hidden=groups.length<2;
   pager.append(el('h2','',g.title),prev,next);out.replaceChildren(pager);
   let last;
   for(const p of g.items){
     if(p.file&&p.file!==last){last=p.file;out.append(el('h3','',last.name))}
     if(p.body){out.append(hunkView(p));continue}
-    const d=el('details');d.open=!!p.commit;
-    d.append(el('summary','',p.commit?'Commit details (From, Date, Subject)':'File header'),headView(p));out.append(d);
+    if(p.commit||p.lines.some(l=>l.startsWith('diff --git ')||l.startsWith('--- a/')||l.startsWith('+++ ')))out.append(headView(p));
   }
   [...$('list').children].forEach((b,n)=>b.setAttribute('aria-current',n===cur));
   $('list').children[cur].scrollIntoView({block:'nearest'});out.scrollTop=0;
 }
 function load(t){
   groups=[];parse(t);
-  if(!parts.some(p=>p.body)){$('msg').textContent='No hunks found. A unified diff has lines starting with @@.';$('start').hidden=false;$('work').hidden=true;$('save').disabled=$('copy').disabled=true;return}
+  if(!parts.some(p=>p.body)){$('msg').textContent='No hunks found. A unified diff has lines starting with @@.';$('start').hidden=false;$('work').hidden=true;$('save').disabled=$('copy').disabled=true;$('convert').hidden=true;return}
   const list=[];
   for(const p of parts){
     if(p.commit||!list.length){const s=p.lines&&p.lines.find(l=>l.startsWith('Subject:'));list.push({title:s?s.slice(8).replace(/^\s*\[PATCH[^\]]*\]/,'').trim():'Changes',items:[]})}
@@ -150,8 +390,10 @@ function load(t){
   $('list').replaceChildren(...list.map((g,i)=>{const b=el('button');b.append(el('div','',(i+1)+'. '+g.title),el('small'));b.onclick=()=>show(i);return b}));
   groups=list;$('start').hidden=true;$('work').hidden=false;$('save').disabled=$('copy').disabled=false;$('msg').textContent='';
   refresh();show(0);
+  $('convert').hidden=parts.some(p=>p.commit);
 }
 const open=async f=>{if(f){name=f.name;load(await f.text())}};
+$('example').onclick=()=>load(['From '+'0'.repeat(40)+' Mon Sep 17 00:00:00 2001','From: Sam Rivera <sam@example.com>','Date: Wed, 23 Dec 2026 10:00:00 +0530','Subject: [PATCH] Greet people by name','','The greeting now includes the name.','---','','diff --git a/greet.js b/greet.js','--- a/greet.js','+++ b/greet.js','@@ -1,4 +1,4 @@',' function greet(name) {','-  return "Hello";','+  return `Hello, ${name}`;',' }',' ',''].join('\n'));
 $('load').onclick=()=>load($('src').value);
 $('file').onchange=e=>{open(e.target.files[0]);e.target.value=''};
 document.querySelector('label').onkeydown=e=>{if(e.key==='Enter')$('file').click()};
@@ -161,17 +403,33 @@ addEventListener('keydown',e=>{
   if(!e.altKey||!groups.length||(e.key!=='ArrowUp'&&e.key!=='ArrowDown'))return;
   e.preventDefault();show(cur+(e.key==='ArrowDown'?1:-1));
 });
+$('convert').onclick=()=>{
+  if($('out').querySelector('#details'))return;
+  const form=el('div','form'),inputs={},go=el('button','main','Create .patch');form.id='details';
+  form.append(el('h2','','Add commit details'));
+  for(const [key,label,tag] of [['title','Title','input'],['name','Author name','input'],['email','Author email','input'],['message','Message (optional)','textarea']]){
+    const l=el('label','',label),i=inputs[key]=el(tag);if(key==='email')i.type='email';
+    i.oninput=()=>go.disabled=!make();l.append(i);form.append(l);
+  }
+  const make=()=>toPatch(build(),Object.fromEntries(Object.entries(inputs).map(([k,i])=>[k,i.value])));
+  go.disabled=true;
+  go.onclick=()=>{
+    const text=make();if(!text)return;
+    name=(inputs.title.value.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'change')+'.patch';
+    load(text);$('msg').textContent=`Converted. Save patch will name it ${name}.`;
+  };
+  form.append(go);$('out').prepend(form);$('out').scrollTop=0;inputs.title.focus();
+};
 $('copy').onclick=async()=>{
   try{await navigator.clipboard.writeText(build());$('msg').textContent='Copied.'}
   catch{$('msg').textContent='Copying isn’t available here. Use Save patch.'}
 };
 let dl=null;
-window.claude?.use('downloads').then(d=>dl=d);
+window.claude?.use?.('downloads')?.then(d=>dl=d,()=>{});
 $('save').onclick=async()=>{
   try{
     if(dl)await dl.save({filename:name,data:build()});
-    else if(!window.claude){const a=el('a');a.href=URL.createObjectURL(new Blob([build()]));a.download=name;a.click()}
-    else throw 0;
+    else{const a=el('a');a.href=URL.createObjectURL(new Blob([build()]));a.download=name;a.click();$('msg').textContent='Download started. If no file appears, use Copy patch.';return}
     $('msg').textContent='Saved.';
   }catch{$('msg').textContent='The file wasn’t saved. Try again or use Copy patch.'}
 };
